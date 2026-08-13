@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+
+# Testing
+.pytest_cache/
+
+# Logs
+*.log
+
+# Uploaded documents
+uploads/
+
+# Vector database
+vector_db/
+
+# Build
+dist/
+build/
