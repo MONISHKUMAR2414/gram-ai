@@ -1,8 +1,6 @@
 import logging
 import time
 
-from langgraph.graph import StateGraph, START, END
-from langchain_core.documents import Document
 from app.config import get_settings
 from app.services.graph_state import GraphState
 from app.services.intent import classify_intent
@@ -64,6 +62,8 @@ def rerank_node(state: GraphState) -> dict:
 
 
 def generate_node(state: GraphState) -> dict:
+    from langchain_core.documents import Document
+
     docs = state.get("reranked_docs", []) or state.get("retrieved_docs", [])
 
     if not docs:
@@ -116,6 +116,8 @@ def validate_node(state: GraphState) -> dict:
 
 
 def build_graph():
+    from langgraph.graph import StateGraph, START, END
+
     builder = StateGraph(GraphState)
 
     builder.add_node("classify", classify_node)

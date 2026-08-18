@@ -1,4 +1,3 @@
-from openai import OpenAI
 from app.config import get_settings
 
 settings = get_settings()
@@ -6,7 +5,9 @@ settings = get_settings()
 _client = None
 
 
-def get_client() -> OpenAI | None:
+def get_client():
+    from openai import OpenAI
+
     if not settings.OPENAI_API_KEY:
         return None
     global _client

@@ -1,7 +1,3 @@
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
-from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough, RunnableLambda
-from langchain_openai import ChatOpenAI
 from app.config import get_settings
 
 settings = get_settings()
@@ -24,7 +20,9 @@ Question: {question}
 Answer:"""
 
 
-def get_rag_prompt() -> ChatPromptTemplate:
+def get_rag_prompt():
+    from langchain_core.prompts import ChatPromptTemplate
+
     return ChatPromptTemplate.from_messages([
         ("system", RAG_SYSTEM_PROMPT),
         ("user", RAG_USER_PROMPT),
@@ -40,6 +38,8 @@ def format_docs(docs: list) -> str:
 
 
 def get_llm():
+    from langchain_openai import ChatOpenAI
+
     if not settings.OPENAI_API_KEY:
         return None
     return ChatOpenAI(
@@ -68,6 +68,9 @@ class MockRAGChain:
 
 
 def create_rag_chain(retriever):
+    from langchain_core.output_parsers import StrOutputParser
+    from langchain_core.runnables import RunnablePassthrough
+
     llm = get_llm()
     prompt = get_rag_prompt()
 

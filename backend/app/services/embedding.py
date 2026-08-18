@@ -1,11 +1,11 @@
-from sentence_transformers import SentenceTransformer
-
 _model = None
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 
 
-def get_model() -> SentenceTransformer:
+def get_model():
+    from sentence_transformers import SentenceTransformer
+
     global _model
     if _model is None:
         _model = SentenceTransformer(MODEL_NAME)

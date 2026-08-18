@@ -1,4 +1,3 @@
-from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.retrievers import BaseRetriever
 from langchain_core.documents import Document
 from pydantic import Field
@@ -10,7 +9,9 @@ settings = get_settings()
 _embeddings = None
 
 
-def get_embeddings() -> HuggingFaceEmbeddings:
+def get_embeddings():
+    from langchain_huggingface import HuggingFaceEmbeddings
+
     global _embeddings
     if _embeddings is None:
         _embeddings = HuggingFaceEmbeddings(

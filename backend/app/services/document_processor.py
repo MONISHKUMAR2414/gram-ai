@@ -1,5 +1,4 @@
 import re
-import fitz
 from pathlib import Path
 from sqlalchemy.orm import Session
 from app.config import get_settings
@@ -11,6 +10,8 @@ settings = get_settings()
 
 
 def extract_text_from_pdf(file_path: Path) -> tuple[str, int]:
+    import fitz
+
     doc = fitz.open(str(file_path))
     pages = []
     for page in doc:
