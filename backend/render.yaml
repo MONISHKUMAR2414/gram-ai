@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: gramai-backend
+    runtime: python
+    plan: free
+    buildCommand: "./render-build.sh"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port 10000"
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gramai-db
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: CORS_ORIGINS
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+
+databases:
+  - name: gramai-db
+    plan: free
+    databaseName: gramai_db

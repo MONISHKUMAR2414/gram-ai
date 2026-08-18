@@ -20,13 +20,28 @@ venv/
 
 # Logs
 *.log
+uvicorn.err
 
 # Uploaded documents
 uploads/
 
-# Vector database
+# Vector database (Qdrant local storage)
+qdrant_data/
 vector_db/
+
+# Evaluation reports
+eval_reports/
 
 # Build
 dist/
 build/
+
+# Dev/test artifacts
+backend/test_*.py
+backend/test_text.pdf
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/dev.log
+frontend/.env.local
